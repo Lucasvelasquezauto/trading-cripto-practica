@@ -6,7 +6,7 @@ name: Revisión diaria
 
 on:
   schedule:
-    - cron: "10 0 * * *"   # 00:10 UTC = 19:10 Colombia
+    - cron: "41 18 * * *"  # pedido 18:41 UTC: GitHub lo retrasa ~6 h y arranca ~00:00-01:40 UTC, justo tras el cierre (medido 27-30 nov 2026)
     - cron: "7 1 * * *"    # revisión de seguridad
     - cron: "17 2 * * *"   # revisión de seguridad (todavía dentro de las 3 h que cuentan como "a tiempo")
   workflow_dispatch:
