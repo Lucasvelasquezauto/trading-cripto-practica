@@ -1,0 +1,59 @@
+{
+ "fecha": "2026-12-09",
+ "dia_n": 24,
+ "estado": "Todo en orden",
+ "hora": "2026-12-08 19:05",
+ "tendencia": 99.8231,
+ "mantener": 76.0229,
+ "faltan_dias": 5,
+ "ajustes": 1,
+ "secciones": [
+  [
+   "Qué pasó hoy",
+   [
+    "Tendencia (la estrategia): sin cambios (la diferencia con su objetivo no alcanza el 10%).",
+    "Mantener BTC+ETH (para comparar): sin cambios (la diferencia con su objetivo no alcanza el 10%).",
+    "BTC: $47.328,08 al cierre del 8 dic 2026 (-0,2% en el día), -62,5% bajo su máximo histórico ($126.199,63, 6 oct 2025). Señales al alza: 0 de 8 → la estrategia quiere 0,0% del libro en BTC.",
+    "ETH: $1.429,18 al cierre del 8 dic 2026 (-1,0% en el día), -71,2% bajo su máximo histórico ($4.956,78, 24 ago 2025). Señales al alza: 0 de 8 → la estrategia quiere 0,0% del libro en ETH.",
+    "Adaptativa: sin cambios."
+   ]
+  ],
+  [
+   "Cómo vamos",
+   [
+    "Tendencia (la estrategia): $99,82 (-0,2% desde el inicio, -0,0% desde la revisión anterior). Posición: BTC 0,5% · ETH 0,0% · efectivo 99,5%.",
+    "Mantener BTC+ETH (para comparar): $76,02 (-24,0% desde el inicio, -0,5% desde la revisión anterior). Posición: BTC 47,9% · ETH 51,7% · efectivo 0,3%.",
+    "La estrategia va $23,80 por encima de mantener quieto.",
+    "Adaptativa (alza + baja, desde el 15 nov 2026): $107,04 (+7,0% desde su inicio, +0,1% desde la revisión anterior). Compras: BTC 0,4% · ETH 0,0% · apuestas a la baja: BTC 10,2%, ETH 11,0%.",
+    "Adaptativa · apuesta a la baja en BTC abierta: 0,00023 BTC (≈ $10,89, 10,2% del libro), desde el 15 nov 2026 a $64.669,00. Resultado hasta hoy +$4,02 (financiación cobrada $0,05; comisiones $0,01). Se cierra si BTC cierra sobre el máximo de sus 10 cierres anteriores, vuelve a 3 de 8 señales o cierra sobre $52.367,83.",
+    "Adaptativa · apuesta a la baja en ETH abierta: 0,0082 ETH (≈ $11,73, 11,0% del libro), desde el 15 nov 2026 a $1.816,10. Resultado hasta hoy +$3,20 (financiación cobrada $0,04; comisiones $0,01). Se cierra si ETH cierra sobre el máximo de sus 10 cierres anteriores, vuelve a 3 de 8 señales o cierra sobre $1.623,01.",
+    "Adaptativa · Prueba histórica: versión 3A (fijada antes de mirar datos) · no pasó (cumplió 2 de 5 condiciones). Se practica para compararla con la tendencia, no para pasar a dinero real."
+   ]
+  ],
+  [
+   "¿Va como esperábamos?",
+   [
+    "Diferencia con la simulación (mismas reglas, precios de cierre): -0,12 puntos (aceptable hasta ±1,5). Ajustes: práctica 1, simulación 1.",
+    "En la historia, en periodos de 24 día(s) la estrategia quedó entre -7,3% y +19,8% en 8 de cada 10 casos (mediana -0,3%). Ahora va -0,2%: dentro de lo normal.",
+    "Caída desde su máximo en la práctica: -0,2%. La peor caída de la historia fue -45,4%.",
+    "Adaptativa: diferencia con su simulación (mismas reglas, precios de cierre): -0,39 puntos (solo informativo: este libro no cuenta para la fecha del dinero real)."
+   ]
+  ],
+  [
+   "¿El bot está funcionando?",
+   [
+    "Última revisión: 2026-12-08 19:05 (hora de Colombia). Al día con el último cierre.",
+    "Revisiones a tiempo: 7 de 23. Días sin revisión: 0.",
+    "Errores en los últimos 7 días: 0.",
+    "Datos: sin problemas."
+   ]
+  ],
+  [
+   "Importante",
+   [
+    "Nada fuera de lo normal hoy."
+   ]
+  ]
+ ],
+ "adaptativa": 107.041
+}
