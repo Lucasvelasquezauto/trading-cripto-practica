@@ -3,3 +3,4 @@ hora,fecha_cierre,libro,activo,lado,cantidad,precio,monto,comision,nota
 2026-11-16 02:27,2026-11-15,adaptativa,ETH,abre corto,0.0082,1816.1,14.89202,0.00744601,la regla abrió con el cierre del 2026-11-12; se abre hoy
 2026-11-16 02:27,2026-11-15,adaptativa,BTC,compra,9e-05,64686.9,5.821821,0.00582182,
 2026-11-18 02:11,2026-11-17,adaptativa,BTC,venta,8e-05,64756.95,5.180556,0.00518056,
+2026-12-18 19:05,2026-12-18,adaptativa,ETH,cierra corto,0.0082,1520.5,12.4681,0.00623405,resultado +2.47 USD con financiación y comisiones; cerró sobre el máximo de los 10 cierres anteriores
