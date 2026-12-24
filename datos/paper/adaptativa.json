@@ -11,9 +11,9 @@
   "ffin": true
  },
  "primer_dia": "2026-11-15",
- "ultimo_regla": "2026-12-22",
- "ultimo_ideal": "2026-12-22",
- "ultimo_paper": "2026-12-22",
+ "ultimo_regla": "2026-12-23",
+ "ultimo_ideal": "2026-12-23",
+ "ultimo_paper": "2026-12-23",
  "regla": {
   "BTC": {
    "abierto": false,
@@ -64,15 +64,15 @@
  },
  "problemas": [],
  "cotizacion_perp": {
-  "hora_utc": "2026-12-23T00:05:14.168121+00:00",
+  "hora_utc": "2026-12-24T00:05:15.458658+00:00",
   "BTC": [
-   47972.0,
-   47973.0
+   47107.0,
+   47108.0
   ],
   "ETH": [
-   1545.0,
-   1545.1
+   1528.1,
+   1528.2
   ]
  },
- "ultima_corrida": "2026-12-22 19:05"
+ "ultima_corrida": "2026-12-23 19:05"
 }
