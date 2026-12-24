@@ -29,16 +29,20 @@ PASO = {"BTC": 0.00001, "ETH": 0.0001}  # LOT_SIZE
 # Libro "ideal": lo que habría hecho el estudio con precios de cierre y su costo supuesto
 COSTO_IDEAL = 0.0015
 BANDA = 0.10  # igual que el estudio
+RESIDUO = 0.01  # un peso menor que 1% es un sobrante de redondeo: cuenta como cero (aprobado por Lucas, 23 dic 2026)
 
 HORA_REVISION = "19:10"  # Colombia (UTC−5) = 00:10 UTC: 10 minutos después del cierre diario de Binance (00:00 UTC)
 
-# Compuerta B (pasar a dinero real)
+# Compuerta B (pasar a dinero real), versión aprobada por Lucas el 23 dic 2026: días y puntualidad cuentan desde el 2 dic
+# (cuando empezó la alarma externa) y ya no se piden 5 ajustes, porque dependen del mercado y no de que el bot funcione.
+INICIO_COMPUERTA = "2026-12-02"
 DIAS_MINIMOS = 28
-DIAS_MAXIMOS = 56
-AJUSTES_MINIMOS = 5  # ajustes del libro de tendencia, sin contar la compra inicial
 TOLERANCIA_PP = 1.5  # diferencia máxima libro vs. ideal, en puntos porcentuales
 ATRASO_MAX_H = 3  # una revisión cuenta "a tiempo" si ocurre antes de 3 h después de la hora fijada
 A_TIEMPO_MIN = 0.90
+# Rango aprobado por Lucas el 23 dic 2026 para encender el bot de tendencia con dinero real. Es informativo: no es una
+# condición de la compuerta. Se recalcula con herramientas/entrada.py el día de conectar.
+ENTRADA = {"rango": {"BTC": (48500, 60000), "ETH": (1520, 1700)}, "vence": "2027-01-20", "monto": 200}
 
 # Tercer libro "adaptativa" (Estrategia 3 de BITACORA.md; instalado el 15 nov 2026). Es solo de observación: no cuenta
 # para la compuerta B y no cambia nada de los libros "tendencia" y "mantener". Lado al alza = mismos objetivos que

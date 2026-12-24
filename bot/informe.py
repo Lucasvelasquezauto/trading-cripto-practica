@@ -121,7 +121,7 @@ def dias_html(entradas):
             + (f" · Probabilística {usd(e['probabilistica'])}" if e.get("probabilistica") is not None else "")
             + "</span></summary><div class='d-cuerpo'>"
             f"<p class='nota'>Revisado {_e(e['hora'])} · "
-            f"{_e(e['estado'])} · faltaban {e['faltan_dias']} días · ajustes {e['ajustes']} de {C.AJUSTES_MINIMOS}</p>"
+            f"{_e(e['estado'])} · faltaban {e['faltan_dias']} días · ajustes {e['ajustes']}</p>"
             f"{cuerpo}</div></details>")
     return "".join(salida)
 
@@ -177,11 +177,11 @@ def pagina(R, entradas, error=None):
                      "«¿ya es momento de pasar a dinero real?»</p>")
     else:
         regresiva = (f"<p class='clave'>Fecha más temprana para dinero real: <b>{fecha_larga(cu['minima'])}</b> "
-                     f"(faltan {max(0, cu['faltan_dias'])} días). Si los ajustes llegan al ritmo normal, la fecha "
-                     f"estimada es el {fecha_larga(cu['estimada'])}; el tope de la práctica es el {fecha_larga(cu['tope'])}.</p>")
-    dias_vistos = min(max(R["dia_n"], 0), C.DIAS_MINIMOS)
-    medidores = (_medidor("Días de práctica", dias_vistos, C.DIAS_MINIMOS, f"{dias_vistos} de {C.DIAS_MINIMOS}")
-                 + _medidor("Ajustes de la estrategia", cu["ajustes"], C.AJUSTES_MINIMOS, f"{cu['ajustes']} de {C.AJUSTES_MINIMOS}"))
+                     f"(faltan {max(0, cu['faltan_dias'])} días), si se cumplen las demás condiciones.</p>")
+    regresiva += f"<p class='clave'>{_e(R['entrada'])}</p>"
+    dias_vistos = min(cu["van"], C.DIAS_MINIMOS)
+    medidores = (_medidor(f"Días de práctica desde el {fecha_larga(C.INICIO_COMPUERTA)}", dias_vistos, C.DIAS_MINIMOS,
+                          f"{dias_vistos} de {C.DIAS_MINIMOS}"))
     condiciones = "".join(_linea(("✓ " if ok else "✗ ") + txt) for ok, txt in R["compuerta"])
 
     etapa1, datos_e1 = etapa1_html()
@@ -192,7 +192,7 @@ def pagina(R, entradas, error=None):
              (usd(mt["valor"]), "Mantener BTC+ETH", pct(mt["desde_inicio"]) + " desde el inicio"),
              ("Listo" if R["listo"] else f"{max(0, cu['faltan_dias'])} días", "Faltan para la fecha mínima",
               fecha_larga(cu["minima"])),
-             (f"{cu['ajustes']} de {C.AJUSTES_MINIMOS}", "Ajustes de la estrategia", f"se necesitan {C.AJUSTES_MINIMOS}")]
+             (str(cu["ajustes"]), "Ajustes de Tendencia", "compras o ventas tras la inicial")]
     if ad.get("valor") is not None:
         tiles.insert(2, (usd(ad["valor"]), C.ADAPTATIVA["nombre"],
                          f"{pct(ad['desde_inicio'])} desde el {fecha_larga(ad['inicio'])}"))

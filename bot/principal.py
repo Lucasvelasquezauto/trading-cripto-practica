@@ -106,7 +106,9 @@ def pesos(L, p):
 
 
 def necesita_ajuste(actual, obj):
-    """La misma regla del estudio: algún peso cambia ≥ BANDA, o una posición abre o cierra."""
+    """La misma regla del estudio: algún peso cambia ≥ BANDA, o una posición abre o cierra. Un sobrante de redondeo no
+    cuenta como posición (antes impedía comprar con la primera señal)."""
+    actual = {a: 0.0 if actual[a] < C.RESIDUO else actual[a] for a in C.ACTIVOS}
     return any(abs(obj[a] - actual[a]) >= C.BANDA or (obj[a] > 1e-9) != (actual[a] > 1e-9) for a in C.ACTIVOS)
 
 

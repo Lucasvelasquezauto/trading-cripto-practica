@@ -66,6 +66,21 @@ def rango_historico(dias):
     return {"p10": r[len(r) // 10], "p50": r[len(r) // 2], "p90": r[9 * len(r) // 10], "peor_caida": peor}
 
 
+def linea_entrada(mercado, hoy):
+    """Dónde está el precio frente al rango aprobado para encender el bot con dinero real."""
+    X = C.ENTRADA
+    if hoy.isoformat() > X["vence"]:
+        return f"El rango para entrar venció el {fecha_larga(X['vence'])}: pídele a Claude que lo recalcule."
+    miles = lambda v: "$" + f"{v:,.0f}".replace(",", ".")
+    partes = []
+    for a, (lo, hi) in X["rango"].items():
+        p = mercado[a]["precio"]
+        donde = "por debajo" if p < lo else "por encima" if p > hi else "dentro"
+        partes.append(f"{a} entre {miles(lo)} y {miles(hi)} (hoy {miles(p)}, {donde})")
+    return (f"Rango para encender el bot de tendencia con ${X['monto']}, válido hasta el {fecha_larga(X['vence'])}: "
+            + "; ".join(partes) + ". Por debajo, el bot espera en efectivo; por encima, se empieza con la mitad.")
+
+
 def calcular(st, V, S):
     hoy_cot = P.ahora_cot().date()
     inicio = dt.date.fromisoformat(C.INICIO)
@@ -89,7 +104,7 @@ def calcular(st, V, S):
     R["libros"] = libros
 
     # Salud del bot
-    contables = diario[1:]  # el primer día es el arranque: no cuenta para la puntualidad
+    contables = [r for r in diario if r["fecha_cierre"] >= C.INICIO_COMPUERTA]  # desde la alarma externa
     a_tiempo = sum(float(r["atraso_h"]) <= C.ATRASO_MAX_H for r in contables)
     sin_revision = sum(int(r["dias_sin_revision"]) for r in diario)
     errores = []
@@ -117,24 +132,21 @@ def calcular(st, V, S):
     R["historia"] = rango_historico(dias)
 
     # Compuerta B y cuenta regresiva
-    minima = inicio + dt.timedelta(days=C.DIAS_MINIMOS)
-    tope = inicio + dt.timedelta(days=C.DIAS_MAXIMOS)
+    desde = dt.date.fromisoformat(C.INICIO_COMPUERTA)
+    minima = desde + dt.timedelta(days=C.DIAS_MINIMOS)
+    van = max(0, (hoy_cot - desde).days)
     aj = libros["tendencia"]["ajustes"]
-    faltan_aj = max(0, C.AJUSTES_MINIMOS - aj)
-    estimada = max(minima, hoy_cot + dt.timedelta(days=7 * faltan_aj)) if faltan_aj else minima
-    estimada = min(estimada, tope)
     pct_tiempo = a_tiempo / len(contables) if contables else 1.0
     peor_dif = max((abs(v["dif_ideal"]) for v in libros.values()), default=0)
-    R["cuenta"] = {"minima": minima.isoformat(), "tope": tope.isoformat(), "faltan_dias": (minima - hoy_cot).days,
-                   "faltan_tope": (tope - hoy_cot).days, "ajustes": aj, "estimada": estimada.isoformat()}
+    R["cuenta"] = {"minima": minima.isoformat(), "faltan_dias": (minima - hoy_cot).days, "ajustes": aj, "van": van}
+    R["entrada"] = linea_entrada(mercado, hoy_cot)
     R["compuerta"] = [
-        (hoy_cot >= minima, f"Mínimo 4 semanas de práctica: van {max(0, dia_n)} de {C.DIAS_MINIMOS} días."),
-        (aj >= C.AJUSTES_MINIMOS or hoy_cot >= tope,
-         f"Al menos {C.AJUSTES_MINIMOS} ajustes de la estrategia (o llegar al tope del {fecha_larga(tope.isoformat())}): van {aj}."),
+        (van >= C.DIAS_MINIMOS, f"Mínimo 4 semanas de práctica desde el {fecha_larga(C.INICIO_COMPUERTA)}: van "
+                                f"{min(van, C.DIAS_MINIMOS)} de {C.DIAS_MINIMOS} días."),
         (peor_dif * 100 <= C.TOLERANCIA_PP,
          f"La práctica se parece a la simulación: diferencia de {num(abs(peor_dif) * 100)} puntos (máximo {num(C.TOLERANCIA_PP, 1)})."),
-        (pct_tiempo >= C.A_TIEMPO_MIN, (f"Revisiones a tiempo: {a_tiempo} de {len(contables)} (mínimo {C.A_TIEMPO_MIN:.0%})."
-                                         if contables else "Revisiones a tiempo: se empiezan a contar desde el día 2.")),
+        (pct_tiempo >= C.A_TIEMPO_MIN, (f"Revisiones a tiempo desde el {fecha_larga(C.INICIO_COMPUERTA)}: {a_tiempo} de {len(contables)} (mínimo {C.A_TIEMPO_MIN:.0%})."
+                                         if contables else "Revisiones a tiempo: aún no hay ninguna que cuente.")),
         (not errores, f"Sin errores en los últimos 7 días: {len(errores)} errores."),
     ]
     R["listo"] = all(ok for ok, _t in R["compuerta"])
@@ -307,7 +319,7 @@ def textos(R):
     sa = R["salud"]
     salud = [f"Última revisión: {sa['ultima_corrida']} (hora de Colombia). "
              + ("Al día con el último cierre." if sa["al_dia"] else "NO está al día con el último cierre."),
-             (f"Revisiones a tiempo: {sa['a_tiempo']} de {sa['contables']}. " if sa["contables"] else "Revisiones a tiempo: se cuentan desde el día 2. ")
+             (f"Revisiones a tiempo: {sa['a_tiempo']} de {sa['contables']}. " if sa["contables"] else "Revisiones a tiempo: aún no hay ninguna que cuente. ")
              + f"Días sin revisión: {sa['sin_revision']}.",
              f"Errores en los últimos 7 días: {sa['errores_7d']}."
              + (f" Último: {sa['ultimo_error']}" if sa["ultimo_error"] else ""),

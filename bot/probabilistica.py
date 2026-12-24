@@ -30,7 +30,7 @@ ERRORES = os.path.join(C.CARPETA, "probabilistica_errores.log")
 CAMPOS_DIARIO = (["fecha_cierre", "hora", "atraso_h"] + [f"{x}_{a}" for x in ("prob", "esperado", "objetivo") for a in A]
                  + [f"precio_{a}" for a in A] + ["opero", "valor", "valor_cierre", "ideal", "pesos", "problemas"])
 CAMPOS_IDEAL = ["fecha"] + [f"{x}_{a}" for x in ("prob", "objetivo", "peso") for a in A] + ["opero", "valor"]
-RESIDUO = 0.01  # un peso menor que 1% es un sobrante de redondeo: cuenta como cero
+RESIDUO = C.RESIDUO
 
 
 # ------------------------------------------------------------------------------------------------ indicadores
