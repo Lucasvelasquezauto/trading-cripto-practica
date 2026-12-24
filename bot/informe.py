@@ -9,7 +9,7 @@ import re
 
 from bot import config as C
 from bot import principal as P
-from bot.reporte import calcular, fecha_larga, lineas_adaptativa, lineas_probabilistica, pct, textos, usd
+from bot.reporte import calcular, fecha_larga, lineas_adaptativa, lineas_equipo, lineas_probabilistica, pct, textos, usd
 
 INFORME = os.path.join(C.RAIZ, "informe.html")
 DIAS = os.path.join(C.REPORTES, "diario")
@@ -36,6 +36,8 @@ def escribir(st, V, S, guardar=True):
     extra = (f" · Adaptativa {usd(ad['valor'])} ({pct(ad['desde_inicio'])})" if ad.get("valor") is not None else "")
     pb = R.get("probabilistica")
     extra += f" · Probabilística {usd(pb['valor'])} ({pct(pb['desde_inicio'])})" if pb else ""
+    eq = R.get("equipo")
+    extra += f" · Equipo {usd(eq['valor'])} ({pct(eq['desde_inicio'])})" if eq else ""
     resumen = {"titulo": titulo, "texto": f"Tendencia {usd(t['valor'])} ({pct(t['desde_inicio'])}) · Mantener "
                                           f"{usd(mt['valor'])} ({pct(mt['desde_inicio'])}){extra} · {R['estado']}"}
     if not guardar:
@@ -51,6 +53,8 @@ def escribir(st, V, S, guardar=True):
         entrada["adaptativa"] = ad["valor"]
     if pb:
         entrada["probabilistica"] = pb["valor"]
+    if eq:
+        entrada["equipo"] = eq["valor"]
     with open(os.path.join(DIAS, f"{R['hoy']}.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(entrada, f, ensure_ascii=False, indent=1)
     md = [f"# {titulo}", ""]
@@ -119,6 +123,7 @@ def dias_html(entradas):
             f"{fecha_larga(e['fecha'])}</span><span class='d-num'>Tendencia {usd(e['tendencia'])} · Mantener "
             f"{usd(e['mantener'])}" + (f" · Adaptativa {usd(e['adaptativa'])}" if e.get("adaptativa") is not None else "")
             + (f" · Probabilística {usd(e['probabilistica'])}" if e.get("probabilistica") is not None else "")
+            + (f" · Equipo {usd(e['equipo'])}" if e.get("equipo") is not None else "")
             + "</span></summary><div class='d-cuerpo'>"
             f"<p class='nota'>Revisado {_e(e['hora'])} · "
             f"{_e(e['estado'])} · faltaban {e['faltan_dias']} días · ajustes {e['ajustes']}</p>"
@@ -140,16 +145,18 @@ def etapa1_html():
     return cuerpo, r["datos"]
 
 
-def parejo(puntos):
-    """Comparación justa: cuánto ha cambiado cada libro desde la primera revisión del cuarto."""
-    con = [p for p in puntos if p["b"] is not None]
+def parejo(puntos, k0="b", titulo="Los cuatro"):
+    """Comparación justa: cuánto ha cambiado cada libro desde la primera revisión del libro k0."""
+    con = [p for p in puntos if p[k0] is not None]
     if not con:
         return ""
     ini, fin = con[0], con[-1]
     celdas = "".join(f"<tr><td>{n}</td><td>{pct(fin[k] / base - 1) if fin[k] is not None and base else '—'}</td></tr>"
                      for n, k, base in (("Tendencia", "t", ini["t"]), ("Mantener", "m", ini["m"]),
-                                        ("Adaptativa", "a", ini["a"]), ("Probabilística", "b", C.CAPITAL)))
-    return ("<table style='max-width:360px;margin:0 0 14px'><thead><tr><th>Los cuatro, desde el "
+                                        ("Adaptativa", "a", ini["a"]),
+                                        ("Probabilística", "b", C.CAPITAL if k0 == "b" else ini["b"]),
+                                        ("Equipo", "e", C.CAPITAL))[:4 if k0 == "b" else 5])
+    return ("<table style='max-width:360px;margin:0 0 14px'><thead><tr><th>" + titulo + ", desde el "
             f"{fecha_larga(ini['f'])}</th><th>Cambio</th></tr></thead><tbody>{celdas}</tbody></table>")
 
 
@@ -159,11 +166,14 @@ def pagina(R, entradas, error=None):
     por_fecha = ad.get("por_fecha", {})
     pb = R.get("probabilistica") or {}
     por_fecha_b = pb.get("por_fecha", {})
+    eq = R.get("equipo") or {}
+    por_fecha_e = eq.get("por_fecha", {})
     # Etapa 2: los tres primeros libros parten de $100 con el mismo cierre; cada punto es un cierre diario revisado.
     primer = (R.get("st") or {}).get("primer_dia") or C.INICIO_CIERRE
-    puntos = [{"f": primer, "t": C.CAPITAL, "m": C.CAPITAL, "a": C.CAPITAL, "b": None}] if R["diario"] else []
+    puntos = [{"f": primer, "t": C.CAPITAL, "m": C.CAPITAL, "a": C.CAPITAL, "b": None, "e": None}] if R["diario"] else []
     puntos += [{"f": r["fecha_cierre"], "t": float(r["valor_tendencia"]), "m": float(r["valor_mantener"]),
-                "a": por_fecha.get(r["fecha_cierre"]), "b": por_fecha_b.get(r["fecha_cierre"])} for r in R["diario"] if r["fecha_cierre"] > primer]
+                "a": por_fecha.get(r["fecha_cierre"]), "b": por_fecha_b.get(r["fecha_cierre"]),
+                "e": por_fecha_e.get(r["fecha_cierre"])} for r in R["diario"] if r["fecha_cierre"] > primer]
     generado = P.ahora_cot().isoformat(timespec="minutes")
     problemas = ([f"{MARCA_ERROR}: {error}"] if error else []) + R["avisos"]
     if problemas:
@@ -187,7 +197,8 @@ def pagina(R, entradas, error=None):
     etapa1, datos_e1 = etapa1_html()
     tabla = "".join(f"<tr><td>{fecha_larga(p['f'])}</td><td>{usd(p['t'])}</td><td>{usd(p['m'])}</td>"
                     f"<td>{usd(p['a']) if p['a'] is not None else '—'}</td>"
-                    f"<td>{usd(p['b']) if p['b'] is not None else '—'}</td></tr>" for p in reversed(puntos))
+                    f"<td>{usd(p['b']) if p['b'] is not None else '—'}</td>"
+                    f"<td>{usd(p['e']) if p['e'] is not None else '—'}</td></tr>" for p in reversed(puntos))
     tiles = [(usd(t["valor"]), "Tendencia (la estrategia)", pct(t["desde_inicio"]) + " desde el inicio"),
              (usd(mt["valor"]), "Mantener BTC+ETH", pct(mt["desde_inicio"]) + " desde el inicio"),
              ("Listo" if R["listo"] else f"{max(0, cu['faltan_dias'])} días", "Faltan para la fecha mínima",
@@ -199,6 +210,9 @@ def pagina(R, entradas, error=None):
     if pb:
         tiles.insert(3, (usd(pb["valor"]), C.PROBABILISTICA["nombre"],
                          f"{pct(pb['desde_inicio'])} desde el {fecha_larga(pb['inicio'])}"))
+    if eq:
+        tiles.insert(len(tiles) - 2, (usd(eq["valor"]), C.EQUIPO["nombre"],
+                                      f"{pct(eq['desde_inicio'])} desde el {fecha_larga(eq['inicio'])}"))
     la = lineas_adaptativa(R)
     if la:
         tercero = (f"<section class='tarjeta'><h2>Tercer libro: {_e(C.ADAPTATIVA['nombre'])}</h2>"
@@ -218,12 +232,22 @@ def pagina(R, entradas, error=None):
     else:
         cuarto += (f"<p>Empieza con $100 en la revisión del cierre del {fecha_larga(C.PROBABILISTICA['inicio_cierre'])}. "
                    f"{_e(C.PROBABILISTICA['veredicto'])}</p></section>")
+    le = lineas_equipo(R)
+    quinto = f"<section class='tarjeta'><h2>Quinto libro: {_e(C.EQUIPO['nombre'])}</h2>"
+    if le:
+        quinto += (f"<p class='etiqueta'>{_e(C.EQUIPO['veredicto'])}</p>{parejo(puntos, 'e', 'Los cinco')}<ul>"
+                   + "".join(_linea(x.replace("Equipo · ", "", 1)) for x in le["como"]
+                             if not x.startswith("Equipo · Prueba"))
+                   + "".join(_linea(x.replace("Equipo: ", "", 1)) for x in le["esperado"]) + "</ul></section>")
+    else:
+        quinto += (f"<p>Empieza con $100 en la revisión del cierre del {fecha_larga(C.EQUIPO['inicio_cierre'])}. "
+                   f"{_e(C.EQUIPO['veredicto'])}</p></section>")
     tiles_html = "".join(f"<div class='tile'><span class='t-et'>{_e(b)}</span><b>{_e(a)}</b>"
                          f"<span class='t-sub'>{_e(c)}</span></div>" for a, b, c in tiles)
     # Reemplazos en un solo paso: ningún texto insertado (p. ej. la etapa 1) se vuelve a revisar como plantilla.
     valores = {"css": CSS, "generado": generado, "inicio": fecha_larga(primer), "ultima": _e(sa["ultima_corrida"]),
                "estado": estado, "tiles": tiles_html, "regresiva": regresiva, "medidores": medidores,
-               "condiciones": condiciones, "tabla": tabla, "tercero": tercero, "cuarto": cuarto,
+               "condiciones": condiciones, "tabla": tabla, "tercero": tercero, "cuarto": cuarto, "quinto": quinto,
                "dias": dias_html(entradas) or "<p>Aún no hay días registrados.</p>", "etapa1": etapa1,
                "datos": json.dumps(puntos), "datos_e1": json.dumps(datos_e1), "js": JS}
     return re.sub(r"\{\{(\w+)\}\}", lambda m: valores[m.group(1)], PLANTILLA)
@@ -231,13 +255,13 @@ def pagina(R, entradas, error=None):
 
 CSS = """
 :root{color-scheme:light;--plano:#f9f9f7;--sup:#fcfcfb;--tinta:#0b0b0b;--tinta2:#52514e;--tenue:#898781;
---rejilla:#e1e0d9;--eje:#c3c2b7;--borde:rgba(11,11,11,.10);--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#4a3aa7;--bien:#0ca30c;--mal:#d03b3b;
+--rejilla:#e1e0d9;--eje:#c3c2b7;--borde:rgba(11,11,11,.10);--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#4a3aa7;--s5:#c98500;--bien:#0ca30c;--mal:#d03b3b;
 --lavado-bien:rgba(12,163,12,.08);--lavado-mal:rgba(208,59,59,.08)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--plano:#0d0d0d;--sup:#1a1a19;
 --tinta:#fff;--tinta2:#c3c2b7;--tenue:#898781;--rejilla:#2c2c2a;--eje:#383835;--borde:rgba(255,255,255,.10);
---s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#b9a5ff;--lavado-bien:rgba(12,163,12,.12);--lavado-mal:rgba(208,59,59,.14)}}
+--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#b9a5ff;--s5:#c98500;--lavado-bien:rgba(12,163,12,.12);--lavado-mal:rgba(208,59,59,.14)}}
 :root[data-theme="dark"]{color-scheme:dark;--plano:#0d0d0d;--sup:#1a1a19;--tinta:#fff;--tinta2:#c3c2b7;--tenue:#898781;
---rejilla:#2c2c2a;--eje:#383835;--borde:rgba(255,255,255,.10);--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#b9a5ff;
+--rejilla:#2c2c2a;--eje:#383835;--borde:rgba(255,255,255,.10);--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#b9a5ff;--s5:#c98500;
 --lavado-bien:rgba(12,163,12,.12);--lavado-mal:rgba(208,59,59,.14)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--plano);color:var(--tinta);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -297,8 +321,8 @@ PLANTILLA = """<!doctype html>
 <header><h1>Informe de la práctica sin dinero</h1>
 <p>Trading cripto · bitcoin y ether · etapa 2, desde el cierre del {{inicio}} · última revisión {{ultima}} (hora de Colombia)</p>
 <p class="intro">El 15 de noviembre de 2026 los tres primeros libros volvieron a empezar con $100 cada uno, en el mismo
-momento y con los mismos precios. El cuarto, «Probabilística», empieza con $100 el 24 de diciembre de 2026: para
-compararlos parejo, mira la tabla de su sección. Lo anterior al 15 de noviembre está guardado al final, en la sección
+momento y con los mismos precios. El cuarto, «Probabilística», empieza con $100 el 24 de diciembre de 2026 y el quinto,
+«Equipo», el 28 de diciembre: para compararlos parejo, mira la tabla de su sección. Lo anterior al 15 de noviembre está guardado al final, en la sección
 plegada «Etapa 1».</p></header>
 <div class="viejo" id="viejo"></div>
 {{estado}}
@@ -310,12 +334,14 @@ plegada «Etapa 1».</p></header>
 <span><i style="background:var(--s2)"></i>Mantener BTC+ETH</span>
 <span><i style="background:var(--s3)"></i>Adaptativa (alza + baja)</span>
 <span><i style="background:repeating-linear-gradient(90deg,var(--s4) 0 5px,transparent 5px 8px)"></i>Probabilística (alza + baja)</span>
+<span><i style="background:repeating-linear-gradient(90deg,var(--s5) 0 2px,transparent 2px 5px)"></i>Equipo (cripto + fondos)</span>
 <span><i style="background:var(--eje)"></i>$100 iniciales</span></div>
 <div id="grafica"></div>
-<details class="tabla"><summary>Ver los datos</summary><table><thead><tr><th>Día</th><th>Tendencia</th><th>Mantener</th><th>Adaptativa</th><th>Probabilística</th></tr></thead>
+<details class="tabla"><summary>Ver los datos</summary><table><thead><tr><th>Día</th><th>Tendencia</th><th>Mantener</th><th>Adaptativa</th><th>Probabilística</th><th>Equipo</th></tr></thead>
 <tbody>{{tabla}}</tbody></table></details></section>
 {{tercero}}
 {{cuarto}}
+{{quinto}}
 <h2 style="margin-top:28px">Informe de cada día</h2>
 {{dias}}
 {{etapa1}}
@@ -351,7 +377,7 @@ function dibujar(caja, DATOS){
   var W = 760, H = 280, m = {l: 54, r: 130, t: 12, b: 30};
   var fechas = DATOS.map(function(p){ return new Date(p.f + 'T12:00:00'); });
   var x0 = fechas[0].getTime(), x1 = fechas[fechas.length - 1].getTime();
-  var vals = [100]; DATOS.forEach(function(p){ vals.push(p.t, p.m); if (p.a != null) vals.push(p.a); if (p.b != null) vals.push(p.b); });
+  var vals = [100]; DATOS.forEach(function(p){ vals.push(p.t, p.m); if (p.a != null) vals.push(p.a); if (p.b != null) vals.push(p.b); if (p.e != null) vals.push(p.e); });
   var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
   var pad = Math.max((hi - lo) * 0.15, 1); lo -= pad; hi += pad;
   function X(i){ return x1 === x0 ? m.l + (W - m.l - m.r) / 2 : m.l + (fechas[i].getTime() - x0) / (x1 - x0) * (W - m.l - m.r); }
@@ -381,7 +407,8 @@ function dibujar(caja, DATOS){
   // Líneas, punto final y etiqueta directa con el valor
   var series = [{k: 't', c: 'var(--s1)', n: 'Tendencia'}, {k: 'm', c: 'var(--s2)', n: 'Mantener'},
                 {k: 'a', c: 'var(--s3)', n: 'Adaptativa'},
-                {k: 'b', c: 'var(--s4)', n: 'Probabilística', g: '6 4'}], finales = [];
+                {k: 'b', c: 'var(--s4)', n: 'Probabilística', g: '6 4'},
+                {k: 'e', c: 'var(--s5)', n: 'Equipo', g: '1 4'}], finales = [];
   series.forEach(function(s){
     // Solo los días con valor (la adaptativa empieza el 15 nov): la línea se corta donde no hay dato.
     var d = '', ult = -1, previo = false;

@@ -183,7 +183,37 @@ def calcular(st, V, S):
         R["probabilistica"] = probabilistica.resumen()
     except Exception:
         R["probabilistica"] = None
+    try:
+        from bot import equipo
+        R["equipo"] = equipo.resumen()
+    except Exception:
+        R["equipo"] = None
     return R
+
+
+def lineas_equipo(R):
+    """Textos del libro equipo (todos empiezan con "Equipo"). {} si aún no empieza."""
+    X = R.get("equipo")
+    if not X:
+        return {}
+    u, (wc, wf) = X["ult"], X["pesos"]
+    con = [(C.EQUIPO["fondos"][t], w) for t, w in X["fondos"].items() if w >= 0.01]
+    invertido = sum(X["fondos"].values()) / len(X["fondos"])
+    como = [f"Equipo (cripto + fondos, desde el {fecha_larga(X['inicio'])}): {usd(X['valor'])} ({pct(X['desde_inicio'])} "
+            f"desde su inicio, {pct(X['ayer'])} desde la revisión anterior).",
+            f"Equipo · reparto: {pct(wc, False)} copia a la Adaptativa y {pct(wf, False)} sigue la tendencia en "
+            f"{len(X['fondos'])} fondos de bolsa. Se recalcula el primer día de cada mes.",
+            "Equipo · fondos con señal: " + (", ".join(f"{n} ({pct(w, False)} de su cupo)" for n, w in con) or "ninguno")
+            + f". De la parte de fondos está invertido {pct(invertido, False)}; el resto espera en efectivo.",
+            "Equipo · es una cuenta aproximada: con $100 reales no se podrían hacer todas estas órdenes. Los fondos se "
+            "mueven solo cuando abre la bolsa.",
+            "Equipo · " + C.EQUIPO["veredicto"]]
+    hoy = [f"Equipo: {pct(float(u['cambio_cripto']))} en la parte cripto y {pct(float(u['cambio_fondos']))} en la de fondos"
+           + (", y se recalculó el reparto." if int(u["repartio"]) else ".")]
+    if R.get("ult") and u["fecha_cierre"] != R["ult"]["fecha_cierre"]:
+        hoy = [f"Equipo: no revisó el último cierre (última revisión: {fecha_larga(u['fecha_cierre'])}); se pone al día en "
+               "la próxima."]
+    return {"como": como, "hoy": hoy, "esperado": ["Equipo: " + " ".join(X["problemas"])] if X["problemas"] else []}
 
 
 def lineas_probabilistica(R):
@@ -286,7 +316,8 @@ def textos(R):
     lineas.append(f"La estrategia va {usd(abs(dif))} {'por encima' if dif >= 0 else 'por debajo'} de mantener quieto.")
     ad = lineas_adaptativa(R)
     pb = lineas_probabilistica(R)
-    lineas += ad.get("como", []) + pb.get("como", [])
+    eq = lineas_equipo(R)
+    lineas += ad.get("como", []) + pb.get("como", []) + eq.get("como", [])
     como = ("Cómo vamos", lineas)
 
     hoy = []
@@ -304,7 +335,7 @@ def textos(R):
                    f"{pct(x['precio'] / x['maximo'] - 1)} bajo su máximo histórico ({usd(x['maximo'])}, "
                    f"{fecha_larga(x['fecha_maximo'])}). Señales al alza: {n8} de 8 → la estrategia quiere "
                    f"{pct(x['senal'] / len(C.ACTIVOS), False)} del libro en {a}.")
-    hoy += ad.get("hoy", []) + pb.get("hoy", [])
+    hoy += ad.get("hoy", []) + pb.get("hoy", []) + eq.get("hoy", [])
     s += [("Qué pasó hoy", hoy), como]
 
     esperado = [f"Diferencia con la simulación (mismas reglas, precios de cierre): {num(t['dif_ideal'] * 100)} puntos "
@@ -313,7 +344,7 @@ def textos(R):
                 f"{pct(h['p90'])} en 8 de cada 10 casos (mediana {pct(h['p50'])}). Ahora va {pct(t['desde_inicio'])}: "
                 + ("dentro de lo normal." if h["p10"] <= t["desde_inicio"] <= h["p90"] else "fuera de lo habitual, sin ser imposible."),
                 f"Caída desde su máximo en la práctica: {pct(t['caida'] + 0.0, False)}. La peor caída de la historia fue {pct(h['peor_caida'], False)}."]
-    esperado += ad.get("esperado", []) + pb.get("esperado", [])
+    esperado += ad.get("esperado", []) + pb.get("esperado", []) + eq.get("esperado", [])
     s.append(("¿Va como esperábamos?", esperado))
 
     sa = R["salud"]

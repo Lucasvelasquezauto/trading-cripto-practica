@@ -77,3 +77,19 @@ PROBABILISTICA = {
                   "caída de 42%, contra 42% al año y caída de 29% de la tendencia. Se practica para compararla, no para "
                   "pasar a dinero real."),
 }
+
+# Quinto libro "equipo" (Libro 5 de BITACORA.md; aprobado por Lucas el 24 dic 2026). Solo de observación. Empieza con $100
+# en el cierre indicado; antes de esa fecha el bot solo comprueba que puede leer los precios de los fondos.
+EQUIPO = {
+    "nombre": "Equipo (cripto + fondos)",
+    "version": "5A",
+    "inicio_cierre": "2026-12-28",
+    "fondos": {"SPY": "acciones de EE. UU.", "QQQ": "tecnología", "GLD": "oro", "SLV": "plata", "USO": "petróleo",
+               "CPER": "cobre", "FXE": "euro", "FXY": "yen", "EWJ": "acciones de Japón", "EWG": "acciones de Alemania",
+               "IEF": "bonos de EE. UU."},
+    "ventana": 60, "piso_vol": 0.002, "quieto": 0.0003,  # una parte que casi no se mueve en 60 días queda sin peso
+    "costo_fondos": 0.0005, "costo_reparto": 0.0015,
+    "veredicto": ("Prueba histórica: no pasó la prueba original (la de ganarle a la tendencia por cada punto de caída). De "
+                  "nov 2019 a dic 2026 habría ganado 15% al año con una caída de 13%, contra 50% y 44% de la adaptativa "
+                  "sola: casi toda la calma viene de poner menos en cripto. Se practica para compararla."),
+}
