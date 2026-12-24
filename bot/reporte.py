@@ -166,7 +166,43 @@ def calcular(st, V, S):
         R["adaptativa"] = adaptativa.resumen()
     except Exception:
         R["adaptativa"] = None
+    try:
+        from bot import probabilistica
+        R["probabilistica"] = probabilistica.resumen()
+    except Exception:
+        R["probabilistica"] = None
     return R
+
+
+def lineas_probabilistica(R):
+    """Textos del libro probabilística (todos empiezan con "Probabilística"). {} si aún no empieza."""
+    X = R.get("probabilistica")
+    if not X:
+        return {}
+    u, partes = X["ult"], []
+    for a in C.ACTIVOS:
+        w, p, o = X["pesos"][a], float(u[f"prob_{a}"]), float(u[f"objetivo_{a}"])
+        pos = (f"apuesta al alza con {pct(w, False)} del libro" if w >= 0.01 else
+               f"apuesta a la baja con {pct(-w, False)} del libro" if w <= -0.01 else "sin apuesta")
+        partes.append(f"Probabilística · {a}: {pct(p, False)} de probabilidad de subir en 10 días → {pos}"
+                      + ("." if abs(o - w) < 0.10 else f" (la regla quiere {pct(o)})."))
+    como = [f"Probabilística (alza + baja, desde el {fecha_larga(X['inicio'])}): {usd(X['valor'])} "
+            f"({pct(X['desde_inicio'])} desde su inicio, {pct(X['ayer'])} desde la revisión anterior)."] + partes
+    como += ["Probabilística · apuesta al alza solo si la probabilidad es de 53% o más y a la baja solo si es de 45% o "
+             "menos; entre las dos, espera en efectivo.", "Probabilística · " + C.PROBABILISTICA["veredicto"]]
+    verbo = {"compra": "compró", "venta": "vendió", "abre corto": "abrió apuesta a la baja de",
+             "aumenta corto": "aumentó la apuesta a la baja de", "reduce corto": "redujo la apuesta a la baja de",
+             "cierra corto": "cerró la apuesta a la baja de"}
+    hoy = [f"Probabilística: {verbo[o['lado']]} {o['activo']} a {usd(float(o['precio']))} ({usd(float(o['monto']))})."
+           if float(o["cantidad"]) else f"Probabilística: no se hizo una orden en {o['activo']}: {o['nota']}."
+           for o in X["ops_hoy"]] or ["Probabilística: sin cambios."]
+    if R.get("ult") and u["fecha_cierre"] != R["ult"]["fecha_cierre"]:
+        hoy = [f"Probabilística: no revisó el último cierre (última revisión: {fecha_larga(u['fecha_cierre'])})."]
+    esperado = [f"Probabilística: diferencia con su simulación: {num(X['dif_ideal'] * 100)} puntos (solo informativo: "
+                "este libro no cuenta para la fecha del dinero real)."]
+    if X["problemas"]:
+        esperado.append("Probabilística: " + " ".join(X["problemas"]))
+    return {"como": como, "hoy": hoy, "esperado": esperado}
 
 
 def lineas_adaptativa(R):
@@ -237,7 +273,8 @@ def textos(R):
     dif = t["valor"] - L["mantener"]["valor"]
     lineas.append(f"La estrategia va {usd(abs(dif))} {'por encima' if dif >= 0 else 'por debajo'} de mantener quieto.")
     ad = lineas_adaptativa(R)
-    lineas += ad.get("como", [])
+    pb = lineas_probabilistica(R)
+    lineas += ad.get("como", []) + pb.get("como", [])
     como = ("Cómo vamos", lineas)
 
     hoy = []
@@ -255,7 +292,7 @@ def textos(R):
                    f"{pct(x['precio'] / x['maximo'] - 1)} bajo su máximo histórico ({usd(x['maximo'])}, "
                    f"{fecha_larga(x['fecha_maximo'])}). Señales al alza: {n8} de 8 → la estrategia quiere "
                    f"{pct(x['senal'] / len(C.ACTIVOS), False)} del libro en {a}.")
-    hoy += ad.get("hoy", [])
+    hoy += ad.get("hoy", []) + pb.get("hoy", [])
     s += [("Qué pasó hoy", hoy), como]
 
     esperado = [f"Diferencia con la simulación (mismas reglas, precios de cierre): {num(t['dif_ideal'] * 100)} puntos "
@@ -264,7 +301,7 @@ def textos(R):
                 f"{pct(h['p90'])} en 8 de cada 10 casos (mediana {pct(h['p50'])}). Ahora va {pct(t['desde_inicio'])}: "
                 + ("dentro de lo normal." if h["p10"] <= t["desde_inicio"] <= h["p90"] else "fuera de lo habitual, sin ser imposible."),
                 f"Caída desde su máximo en la práctica: {pct(t['caida'] + 0.0, False)}. La peor caída de la historia fue {pct(h['peor_caida'], False)}."]
-    esperado += ad.get("esperado", [])
+    esperado += ad.get("esperado", []) + pb.get("esperado", [])
     s.append(("¿Va como esperábamos?", esperado))
 
     sa = R["salud"]

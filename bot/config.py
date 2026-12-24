@@ -56,3 +56,20 @@ ADAPTATIVA = {
     "paso_corto": {"BTC": 0.00001, "ETH": 0.0001},
     "costo_ideal_corto": 0.0010,  # libro ideal: el costo del estudio (perpetuo 0,10% por lado)
 }
+
+# Cuarto libro "probabilística" (Estrategia 4 de BITACORA.md; reglas fijadas el 23 dic 2026 antes de probarla). Solo de
+# observación, como la adaptativa. Empieza con $100 en el cierre indicado: antes de esa fecha el bot no la corre.
+PROBABILISTICA = {
+    "nombre": "Probabilística (alza + baja)",
+    "version": "4A",
+    "inicio_cierre": "2026-12-24",
+    "regla": {"horizonte": 10, "fuerza": 200.0, "fuerza0": 50.0, "minimo": 365, "p_alza": 0.53, "p_baja": 0.45,
+              "kelly": 0.5, "tope_alza": 0.50, "tope_baja": 0.25, "minimo_peso": 0.10},
+    "comision_corto": 0.0005,
+    "min_orden_corto": 10.0,
+    "paso_corto": {"BTC": 0.00001, "ETH": 0.0001},
+    "costo_ideal_corto": 0.0010,
+    "veredicto": ("Prueba histórica: no pasó (0 de 5 condiciones). De 2023 a oct 2026 habría ganado 18% al año con una "
+                  "caída de 42%, contra 42% al año y caída de 29% de la tendencia. Se practica para compararla, no para "
+                  "pasar a dinero real."),
+}

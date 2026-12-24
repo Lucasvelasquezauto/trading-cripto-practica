@@ -1,12 +1,15 @@
 # Práctica de trading cripto (sin dinero)
 
-Bot de **práctica** que simula, sin dinero real, sin cuentas en exchanges y sin claves, tres libros de $100 en
+Bot de **práctica** que simula, sin dinero real, sin cuentas en exchanges y sin claves, cuatro libros de $100 en
 bitcoin y ether. No es una recomendación de inversión.
 
 - **Tendencia** (la estrategia): promedio de 8 señales de tendencia en BTC y ETH, solo compra.
 - **Mantener BTC+ETH**: mitad y mitad, para comparar.
 - **Adaptativa (alza + baja)**: la tendencia más apuestas a la baja en perpetuos. No pasó su prueba histórica; se
   practica solo como comparación.
+- **Probabilística (alza + baja)**, desde el cierre del 24 dic 2026: regresión bayesiana sobre 11 indicadores técnicos;
+  apuesta solo si la probabilidad lo respalda, con tamaño de medio Kelly. No pasó su prueba histórica; se practica solo
+  como comparación.
 
 Cada libro tiene un gemelo "ideal" (las mismas reglas con precios de cierre) para medir cuánto se aleja la práctica de
 la simulación.
@@ -24,7 +27,7 @@ la simulación.
 
 - **Etapa 1** (3 oct – 15 nov 2026): cerrada. Copia fija en `datos/paper_etapa1/` y `reportes/diario_etapa1/`; se ve
   plegada al final del informe.
-- **Etapa 2** (desde el cierre del 15 nov 2026): los tres libros volvieron a empezar con $100 en el mismo momento y con
+- **Etapa 2** (desde el cierre del 15 nov 2026): los tres primeros libros volvieron a empezar con $100 en el mismo momento y con
   los mismos precios, para compararlos en igualdad de condiciones.
 
 ## Carpetas

@@ -1,5 +1,6 @@
 """Práctica sin dinero: una revisión diaria (7:10 pm de Colombia = 00:10 UTC), dos libros simulados y un libro "ideal".
 Desde el 16 nov 2026 hay un tercer libro de observación, "adaptativa" (bot/adaptativa.py), que no toca a los otros.
+Desde el cierre del 24 dic 2026 hay un cuarto, "probabilística" (bot/probabilistica.py), también solo de observación.
 Etapa 2 desde el 16 nov 2026: los tres libros arrancan con $100 con el cierre del 15 nov; la etapa 1 quedó archivada en
 datos/paper_etapa1 y reportes/diario_etapa1. Corre en GitHub Actions (.github/workflows/revision-diaria.yml).
   python -m bot correr     → revisa, opera en simulación si toca y actualiza informe.html
@@ -284,6 +285,15 @@ def correr(ahora=None, cot=None, cotp=None):
     except Exception:
         cambio = True
         with open(os.path.join(C.CARPETA, "adaptativa_errores.log"), "a", encoding="utf-8", newline="\n") as f:
+            f.write(f"--- {ahora_cot():%Y-%m-%d %H:%M} (Colombia)\n{traceback.format_exc()}\n")
+
+    # Cuarto libro "probabilística" (solo observación, desde el cierre del 24 dic 2026): aislado de los otros tres.
+    try:
+        from bot import probabilistica
+        cambio = probabilistica.correr(V, ahora, cot, cotp) or cambio
+    except Exception:
+        cambio = True
+        with open(os.path.join(C.CARPETA, "probabilistica_errores.log"), "a", encoding="utf-8", newline="\n") as f:
             f.write(f"--- {ahora_cot():%Y-%m-%d %H:%M} (Colombia)\n{traceback.format_exc()}\n")
 
     from bot import informe
