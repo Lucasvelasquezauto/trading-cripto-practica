@@ -2,9 +2,9 @@
  "fecha": "2026-12-24",
  "dia_n": 39,
  "estado": "Todo en orden",
- "hora": "2026-12-23 19:05",
- "tendencia": 99.8204,
- "mantener": 78.4857,
+ "hora": "2026-12-24 19:05",
+ "tendencia": 99.841,
+ "mantener": 80.9327,
  "faltan_dias": 6,
  "ajustes": 1,
  "secciones": [
@@ -13,36 +13,43 @@
    [
     "Tendencia (la estrategia): sin cambios (la diferencia con su objetivo no alcanza el 10%).",
     "Mantener BTC+ETH (para comparar): sin cambios (la diferencia con su objetivo no alcanza el 10%).",
-    "BTC: $47.067,71 al cierre del 23 dic 2026 (-2,0% en el día), -62,7% bajo su máximo histórico ($126.199,63, 6 oct 2025). Señales al alza: 0 de 8 → la estrategia quiere 0,0% del libro en BTC.",
-    "ETH: $1.526,26 al cierre del 23 dic 2026 (-1,3% en el día), -69,2% bajo su máximo histórico ($4.956,78, 24 ago 2025). Señales al alza: 0 de 8 → la estrategia quiere 0,0% del libro en ETH.",
-    "Adaptativa: sin cambios."
+    "BTC: $49.212,94 al cierre del 24 dic 2026 (+4,6% en el día), -61,0% bajo su máximo histórico ($126.199,63, 6 oct 2025). Señales al alza: 0 de 8 → la estrategia quiere 0,0% del libro en BTC.",
+    "ETH: $1.560,90 al cierre del 24 dic 2026 (+2,3% en el día), -68,5% bajo su máximo histórico ($4.956,78, 24 ago 2025). Señales al alza: 0 de 8 → la estrategia quiere 0,0% del libro en ETH.",
+    "Adaptativa: sin cambios.",
+    "Probabilística: sin cambios."
    ]
   ],
   [
    "Cómo vamos",
    [
-    "Tendencia (la estrategia): $99,82 (-0,2% desde el inicio, -0,0% desde la revisión anterior). Posición: BTC 0,5% · ETH 0,0% · efectivo 99,5%.",
-    "Mantener BTC+ETH (para comparar): $78,49 (-21,5% desde el inicio, -1,4% desde la revisión anterior). Posición: BTC 46,2% · ETH 53,5% · efectivo 0,3%.",
-    "La estrategia va $21,33 por encima de mantener quieto.",
-    "Adaptativa (alza + baja, desde el 15 nov 2026): $106,19 (+6,2% desde su inicio, -0,0% desde la revisión anterior). Compras: BTC 0,4% · ETH 0,0% · sin apuestas a la baja.",
+    "Tendencia (la estrategia): $99,84 (-0,2% desde el inicio, +0,0% desde la revisión anterior). Posición: BTC 0,5% · ETH 0,0% · efectivo 99,5%.",
+    "Mantener BTC+ETH (para comparar): $80,93 (-19,1% desde el inicio, +3,1% desde la revisión anterior). Posición: BTC 46,8% · ETH 52,9% · efectivo 0,3%.",
+    "La estrategia va $18,91 por encima de mantener quieto.",
+    "Adaptativa (alza + baja, desde el 15 nov 2026): $106,21 (+6,2% desde su inicio, +0,0% desde la revisión anterior). Compras: BTC 0,5% · ETH 0,0% · sin apuestas a la baja.",
     "Adaptativa · no hay apuestas a la baja abiertas (se abren solo si BTC está bajo su media de 200 días, el activo tiene 0 o 1 de 8 señales y cierra bajo el mínimo de sus 20 cierres anteriores).",
-    "Adaptativa · Prueba histórica: versión 3A (fijada antes de mirar datos) · no pasó (cumplió 2 de 5 condiciones). Se practica para compararla con la tendencia, no para pasar a dinero real."
+    "Adaptativa · Prueba histórica: versión 3A (fijada antes de mirar datos) · no pasó (cumplió 2 de 5 condiciones). Se practica para compararla con la tendencia, no para pasar a dinero real.",
+    "Probabilística (alza + baja, desde el 24 dic 2026): $100,00 (+0,0% desde su inicio, +0,0% desde la revisión anterior).",
+    "Probabilística · BTC: 48,5% de probabilidad de subir en 10 días → sin apuesta.",
+    "Probabilística · ETH: 50,4% de probabilidad de subir en 10 días → sin apuesta.",
+    "Probabilística · apuesta al alza solo si la probabilidad es de 53% o más y a la baja solo si es de 45% o menos; entre las dos, espera en efectivo.",
+    "Probabilística · Prueba histórica: no pasó (0 de 5 condiciones). De 2023 a oct 2026 habría ganado 18% al año con una caída de 42%, contra 42% al año y caída de 29% de la tendencia. Se practica para compararla, no para pasar a dinero real."
    ]
   ],
   [
    "¿Va como esperábamos?",
    [
-    "Diferencia con la simulación (mismas reglas, precios de cierre): -0,12 puntos (aceptable hasta ±1,5). Ajustes: práctica 1, simulación 1.",
-    "En la historia, en periodos de 39 día(s) la estrategia quedó entre -9,2% y +29,3% en 8 de cada 10 casos (mediana -0,8%). Ahora va -0,2%: dentro de lo normal.",
+    "Diferencia con la simulación (mismas reglas, precios de cierre): -0,10 puntos (aceptable hasta ±1,5). Ajustes: práctica 1, simulación 1.",
+    "En la historia, en periodos de 40 día(s) la estrategia quedó entre -9,3% y +29,6% en 8 de cada 10 casos (mediana -0,8%). Ahora va -0,2%: dentro de lo normal.",
     "Caída desde su máximo en la práctica: -0,2%. La peor caída de la historia fue -45,4%.",
-    "Adaptativa: diferencia con su simulación (mismas reglas, precios de cierre): -0,41 puntos (solo informativo: este libro no cuenta para la fecha del dinero real)."
+    "Adaptativa: diferencia con su simulación (mismas reglas, precios de cierre): -0,39 puntos (solo informativo: este libro no cuenta para la fecha del dinero real).",
+    "Probabilística: diferencia con su simulación: 0,00 puntos (solo informativo: este libro no cuenta para la fecha del dinero real)."
    ]
   ],
   [
    "¿El bot está funcionando?",
    [
-    "Última revisión: 2026-12-23 19:05 (hora de Colombia). Al día con el último cierre.",
-    "Revisiones a tiempo: 22 de 22. Días sin revisión: 0.",
+    "Última revisión: 2026-12-24 19:05 (hora de Colombia). Al día con el último cierre.",
+    "Revisiones a tiempo: 23 de 23. Días sin revisión: 0.",
     "Errores en los últimos 7 días: 0.",
     "Datos: sin problemas."
    ]
@@ -54,5 +61,6 @@
    ]
   ]
  ],
- "adaptativa": 106.1904
+ "adaptativa": 106.211,
+ "probabilistica": 100.0
 }
