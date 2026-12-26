@@ -14,8 +14,8 @@
   "minimo_peso": 0.1
  },
  "primer_dia": "2026-12-24",
- "ultimo_ideal": "2026-12-24",
- "ultimo_paper": "2026-12-24",
+ "ultimo_ideal": "2026-12-25",
+ "ultimo_paper": "2026-12-25",
  "libro": {
   "usdt": 100.0,
   "BTC": 0.0,
@@ -33,5 +33,5 @@
   "cortos": {}
  },
  "problemas": [],
- "ultima_corrida": "2026-12-24 19:05"
+ "ultima_corrida": "2026-12-25 19:05"
 }

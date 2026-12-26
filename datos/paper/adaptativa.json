@@ -11,9 +11,9 @@
   "ffin": true
  },
  "primer_dia": "2026-11-15",
- "ultimo_regla": "2026-12-24",
- "ultimo_ideal": "2026-12-24",
- "ultimo_paper": "2026-12-24",
+ "ultimo_regla": "2026-12-25",
+ "ultimo_ideal": "2026-12-25",
+ "ultimo_paper": "2026-12-25",
  "regla": {
   "BTC": {
    "abierto": false,
@@ -37,10 +37,10 @@
   }
  },
  "libro": {
-  "usdt": 105.72358156154995,
+  "usdt": 99.21749656154995,
   "BTC": 9.910000000000005e-06,
-  "ETH": 0.0,
-  "ajustes": 1,
+  "ETH": 0.0040959,
+  "ajustes": 2,
   "inicial": true,
   "cortos": {},
   "hecho": {
@@ -50,10 +50,10 @@
   "cortos_abiertos": 2
  },
  "ideal": {
-  "usdt": 106.59821006046889,
+  "usdt": 99.92645294838348,
   "BTC": 0.0,
-  "ETH": 0.0,
-  "ajustes": 1,
+  "ETH": 0.004191818383677776,
+  "ajustes": 2,
   "inicial": true,
   "cortos": {},
   "hecho": {
@@ -64,15 +64,15 @@
  },
  "problemas": [],
  "cotizacion_perp": {
-  "hora_utc": "2026-12-25T00:05:14.794983+00:00",
+  "hora_utc": "2026-12-26T00:05:15.888338+00:00",
   "BTC": [
-   49166.0,
-   49167.0
+   49800.0,
+   49801.0
   ],
   "ETH": [
-   1558.6,
-   1558.7
+   1586.1,
+   1586.2
   ]
  },
- "ultima_corrida": "2026-12-24 19:05"
+ "ultima_corrida": "2026-12-25 19:05"
 }
