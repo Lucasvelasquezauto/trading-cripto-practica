@@ -1,0 +1,73 @@
+{
+ "fecha": "2026-12-30",
+ "dia_n": 45,
+ "estado": "Todo en orden",
+ "hora": "2026-12-29 19:05",
+ "tendencia": 99.6404,
+ "mantener": 79.5988,
+ "faltan_dias": 0,
+ "ajustes": 2,
+ "secciones": [
+  [
+   "Qué pasó hoy",
+   [
+    "Tendencia (la estrategia): sin cambios (la diferencia con su objetivo no alcanza el 10%).",
+    "Mantener BTC+ETH (para comparar): sin cambios (la diferencia con su objetivo no alcanza el 10%).",
+    "BTC: $48.074,98 al cierre del 29 dic 2026 (-1,9% en el día), -61,9% bajo su máximo histórico ($126.199,63, 6 oct 2025). Señales al alza: 0 de 8 → la estrategia quiere 0,0% del libro en BTC.",
+    "ETH: $1.537,75 al cierre del 29 dic 2026 (-2,3% en el día), -69,0% bajo su máximo histórico ($4.956,78, 24 ago 2025). Señales al alza: 1 de 8 → la estrategia quiere 6,2% del libro en ETH.",
+    "Adaptativa: sin cambios.",
+    "Probabilística: sin cambios.",
+    "Equipo: -0,2% en la parte cripto y -0,1% en la de fondos."
+   ]
+  ],
+  [
+   "Cómo vamos",
+   [
+    "Tendencia (la estrategia): $99,64 (-0,4% desde el inicio, -0,2% desde la revisión anterior). Posición: BTC 0,5% · ETH 6,0% · efectivo 93,5%.",
+    "Mantener BTC+ETH (para comparar): $79,60 (-20,4% desde el inicio, -2,1% desde la revisión anterior). Posición: BTC 46,5% · ETH 53,1% · efectivo 0,3%.",
+    "La estrategia va $20,04 por encima de mantener quieto.",
+    "Adaptativa (alza + baja, desde el 15 nov 2026): $106,00 (+6,0% desde su inicio, -0,2% desde la revisión anterior). Compras: BTC 0,4% · ETH 5,9% · sin apuestas a la baja.",
+    "Adaptativa · no hay apuestas a la baja abiertas (se abren solo si BTC está bajo su media de 200 días, el activo tiene 0 o 1 de 8 señales y cierra bajo el mínimo de sus 20 cierres anteriores).",
+    "Adaptativa · Prueba histórica: versión 3A (fijada antes de mirar datos) · no pasó (cumplió 2 de 5 condiciones). Se practica para compararla con la tendencia, no para pasar a dinero real.",
+    "Probabilística (alza + baja, desde el 24 dic 2026): $100,00 (+0,0% desde su inicio, +0,0% desde la revisión anterior).",
+    "Probabilística · BTC: 47,6% de probabilidad de subir en 10 días → sin apuesta.",
+    "Probabilística · ETH: 49,7% de probabilidad de subir en 10 días → sin apuesta.",
+    "Probabilística · apuesta al alza solo si la probabilidad es de 53% o más y a la baja solo si es de 45% o menos; entre las dos, espera en efectivo.",
+    "Probabilística · Prueba histórica: no pasó (0 de 5 condiciones). De 2023 a oct 2026 habría ganado 18% al año con una caída de 42%, contra 42% al año y caída de 29% de la tendencia. Se practica para compararla, no para pasar a dinero real.",
+    "Equipo (cripto + fondos, desde el 28 dic 2026): $99,82 (-0,2% desde su inicio, -0,1% desde la revisión anterior).",
+    "Equipo · reparto: 17,9% copia a la Adaptativa y 82,1% sigue la tendencia en 11 fondos de bolsa. Se recalcula el primer día de cada mes.",
+    "Equipo · fondos con señal: acciones de EE. UU. (50,0% de su cupo), tecnología (37,4% de su cupo), petróleo (24,6% de su cupo), acciones de Japón (12,5% de su cupo), acciones de Alemania (24,9% de su cupo), bonos de EE. UU. (74,9% de su cupo). De la parte de fondos está invertido 20,4%; el resto espera en efectivo.",
+    "Equipo · es una cuenta aproximada: con $100 reales no se podrían hacer todas estas órdenes. Los fondos se mueven solo cuando abre la bolsa.",
+    "Equipo · Prueba histórica: no pasó la prueba original (la de ganarle a la tendencia por cada punto de caída). De nov 2019 a dic 2026 habría ganado 15% al año con una caída de 13%, contra 50% y 44% de la adaptativa sola: casi toda la calma viene de poner menos en cripto. Se practica para compararla."
+   ]
+  ],
+  [
+   "¿Va como esperábamos?",
+   [
+    "Diferencia con la simulación (mismas reglas, precios de cierre): -0,10 puntos (aceptable hasta ±1,5). Ajustes: práctica 2, simulación 2.",
+    "En la historia, en periodos de 45 día(s) la estrategia quedó entre -9,7% y +32,7% en 8 de cada 10 casos (mediana -0,8%). Ahora va -0,4%: dentro de lo normal.",
+    "Caída desde su máximo en la práctica: -0,4%. La peor caída de la historia fue -45,4%.",
+    "Adaptativa: diferencia con su simulación (mismas reglas, precios de cierre): -0,38 puntos (solo informativo: este libro no cuenta para la fecha del dinero real).",
+    "Probabilística: diferencia con su simulación: 0,00 puntos (solo informativo: este libro no cuenta para la fecha del dinero real)."
+   ]
+  ],
+  [
+   "¿El bot está funcionando?",
+   [
+    "Última revisión: 2026-12-29 19:05 (hora de Colombia). Al día con el último cierre.",
+    "Revisiones a tiempo: 28 de 28. Días sin revisión: 0.",
+    "Errores en los últimos 7 días: 0.",
+    "Datos: sin problemas."
+   ]
+  ],
+  [
+   "Importante",
+   [
+    "Nada fuera de lo normal hoy."
+   ]
+  ]
+ ],
+ "adaptativa": 106.0007,
+ "probabilistica": 100.0,
+ "equipo": 99.8192
+}
