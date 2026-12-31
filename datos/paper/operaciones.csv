@@ -4,3 +4,4 @@ hora,fecha_cierre,libro,activo,lado,cantidad,precio,monto,comision,nota
 2026-11-16 02:27,2026-11-15,mantener,ETH,compra,0.0275,1815.75,49.933125,0.04993312,
 2026-11-18 02:11,2026-11-17,tendencia,BTC,venta,8e-05,64756.95,5.180556,0.00518056,
 2026-12-25 19:05,2026-12-25,tendencia,ETH,compra,0.0039,1586.85,6.188715,0.00618872,
+2026-12-30 19:01,2026-12-30,tendencia,BTC,compra,0.00011,50005.34,5.5005874,0.00550059,
